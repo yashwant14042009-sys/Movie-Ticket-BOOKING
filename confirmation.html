@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Confirmed | BookMyShowcase India</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="index.html" class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="24" height="18" stroke="currentColor" stroke-width="1.75" />
+          <line x1="8" y1="4" x2="8" y2="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+          <circle cx="17" cy="13" r="3.5" stroke="#B84A2D" stroke-width="1.75" />
+        </svg>
+        <span class="brand-name">BookMyShowcase</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Back to Theatres</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="confirmation-section">
+      <div class="container confirmation-layout">
+        <!-- Left: Confirmed Booking Summary -->
+        <div class="confirmation-panel">
+          <p class="section-kicker">BOOKING CONFIRMED • INDIA BOX OFFICE</p>
+          <h1>Your Theatre Reservation is Complete.</h1>
+          <p class="hero-lead">
+            Thank you for booking with BookMyShowcase. Your seats at <strong id="confTheatreInline">Prithvi Theatre, Juhu, Mumbai</strong>
+            are confirmed under reference <strong id="confBookingIdInline" class="mono-cell">BMS-IN-0001</strong>.
+          </p>
+
+          <dl class="ledger-rows confirmation-ledger">
+            <div class="ledger-item">
+              <dt>Booking Reference</dt>
+              <dd id="confBookingId" class="mono-cell">BMS-IN-0001</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Attendee Full Name</dt>
+              <dd id="confName">Guest Attendee</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Showcase Event</dt>
+              <dd id="confEvent">Tamasha &amp; Classical Theatre Night</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Local Indian Theatre</dt>
+              <dd id="confTheatre">Prithvi Theatre, Juhu, Mumbai</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Showtime and Section</dt>
+              <dd id="confSection">19:15 IST • Standard Stalls</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Assigned Seats</dt>
+              <dd id="confSeats" class="mono-cell">Row C • Seats 4-5</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Number of Tickets</dt>
+              <dd id="confTickets" class="mono-cell">2</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Unit Ticket Price</dt>
+              <dd id="confUnitPrice" class="mono-cell">Rs. 450.00</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Tickets Subtotal</dt>
+              <dd id="confSubtotal" class="mono-cell">Rs. 900.00</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Convenience Fee (5%)</dt>
+              <dd id="confFee" class="mono-cell">Rs. 45.00</dd>
+            </div>
+            <div class="ledger-item ledger-item-total">
+              <dt>Total Booking Cost Paid</dt>
+              <dd id="confTotal" class="total-figure">Rs. 945.00</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a href="index.html" class="btn-primary">Book Another Theatre Show</a>
+            <button type="button" id="printPassBtn" class="btn-secondary">Print Confirmation Pass</button>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Confirmed Ticket -->
+        <div class="hero-3d-panel">
+          <div class="panel-topbar">
+            <span class="mono-tag">CONFIRMED 3D THEATRE PASS</span>
+            <button type="button" id="flipPassBtn" class="btn-small">Flip 3D Pass (180 deg)</button>
+          </div>
+
+          <div class="ticket-3d-stage" id="ticket3dStage" title="Drag across the pass to tilt in 3D">
+            <div class="ticket-3d-card" id="ticket3dCard">
+              <div class="ticket-face ticket-front">
+                <div class="ticket-perforation-left" aria-hidden="true"></div>
+                <div class="ticket-layer-deep">
+                  <div class="ticket-front-head">
+                    <span class="mono-tag">CONFIRMED E-PASS</span>
+                    <span class="mono-tag" id="passPreviewCode">BMS-IN-0001</span>
+                  </div>
+
+                  <div class="ticket-front-title">
+                    <span class="ticket-sub" id="passPreviewVenue">Prithvi Theatre, Juhu, Mumbai • 19:15 IST</span>
+                    <h2 id="passPreviewEvent">Tamasha &amp; Classical Theatre Night</h2>
+                  </div>
+
+                  <div class="ticket-front-grid-4">
+                    <div>
+                      <span class="ticket-sub">ATTENDEE</span>
+                      <strong id="passPreviewName">Guest Attendee</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">SECTION / SEATS</span>
+                      <strong id="passPreviewSeats">Row C • Seats 4-5</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">TICKETS</span>
+                      <strong id="passPreviewQty">2 Passes</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">TOTAL PAID</span>
+                      <strong id="passPreviewTotal">Rs. 945.00</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="ticket-stub-strip">
+                  <span id="passPreviewClass">STANDARD STALLS</span>
+                  <span>DRAG TO INSPECT 3D PASS</span>
+                </div>
+              </div>
+
+              <div class="ticket-face ticket-back">
+                <div class="ticket-back-head">
+                  <span class="mono-tag">THEATRE ENTRY VERIFICATION</span>
+                  <span class="mono-tag" id="passBackTimestamp">VERIFIED</span>
+                </div>
+                <div class="ticket-back-body">
+                  <div class="ticket-barcode" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="ticket-gate-box">
+                    <span class="ticket-sub-dark">GATE AND SECTION</span>
+                    <strong id="passBackGate">Gate 2 • Main Foyer</strong>
+                  </div>
+                </div>
+                <p class="ticket-back-note">
+                  Present this confirmed BookMyShowcase ticket at the theatre box office 25 minutes
+                  before showtime for entry verification.
+                </p>
+                <div class="ticket-back-foot">
+                  <span>BOOKMYSHOWCASE INDIA</span>
+                  <span>ADMIT QUANTITY LISTED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="stage-instruction">
+            Drag pointer across your confirmed pass to inspect it in 3D perspective, or flip to view gate entry details.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>BookMyShowcase</strong>
+        <p>Indian Theatre and Live Event Ticket Booking built with HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="footer-nav">
+        <a href="index.html">Ticket Counter</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <span>Copyright 2026 BookMyShowcase India. All rights reserved.</span>
+      <span><a href="terms.html">Terms of Service</a> / <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

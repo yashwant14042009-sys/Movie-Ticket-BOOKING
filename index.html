@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thirai | Tamil Nadu Cinema & Stage</title>
+
+  <!-- Editorial Fonts: Fraunces, IBM Plex Sans, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cinema-intro" id="cinemaIntro" aria-label="Welcome to Thirai cinema" role="status">
+    <div class="intro-curtain intro-curtain-left"></div><div class="intro-curtain intro-curtain-right"></div>
+    <div class="intro-content"><span class="intro-mark">T</span><p>தமிழ்நாடு • TAMIL NADU</p><h1>Lights down.<br><em>Stories up.</em></h1><span class="intro-rule"></span><small>YOUR FRONT ROW STARTS HERE</small></div>
+    <button class="intro-skip" id="skipIntro" type="button">Skip intro <span>↗</span></button>
+  </div>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="index.html" class="brand-mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="1" y="4" width="24" height="18" stroke="currentColor" stroke-width="1.75" />
+          <line x1="8" y1="4" x2="8" y2="22" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2" />
+          <circle cx="17" cy="13" r="3.5" stroke="#B84A2D" stroke-width="1.75" />
+        </svg>
+        <span class="brand-name">THIRAI<span class="brand-dot">.</span><small>TAMIL NADU</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#schedule">Now showing</a>
+        <a href="#stage-3d">Theatre view</a>
+        <a href="#booking" class="nav-ticket">Book tickets <span>↗</span></a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + High-Detail 3D Physical Ticket Pass -->
+    <section class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="section-kicker"><span class="live-dot"></span> YOUR TAMIL CINEMA, FRONT ROW • 2026</p>
+          <h1>Big screen.<br><em>Even bigger</em><br>feelings.</h1>
+          <p class="hero-lead">
+            From first-day-first-show energy to the quiet magic of a live stage. Find your next story across Tamil Nadu, pick your seats, and let the night begin.
+          </p>
+
+          <div class="hero-metrics">
+            <div class="metric-cell">
+              <span class="metric-label">PROUDLY ROOTED IN</span>
+              <strong class="metric-value">Tamil Nadu, India</strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">YOUR VIEW, BEFORE YOU GO</span>
+              <strong class="metric-value">Live 3D seat preview</strong>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#schedule" class="btn-primary">Find your next show <span>↗</span></a>
+            <a href="#stage-3d" class="btn-secondary">Explore the theatre</a>
+          </div>
+        </div>
+
+        <!-- Detailed 3D Physical Ticket Stub Preview -->
+        <div class="hero-3d-panel">
+          <div class="panel-topbar">
+            <span class="mono-tag"><span class="live-dot"></span> A LITTLE PREVIEW OF YOUR NIGHT</span>
+            <button type="button" id="flipPassBtn" class="btn-small">Turn your pass ↻</button>
+          </div>
+
+          <div class="ticket-3d-stage" id="ticket3dStage" title="Drag across the pass to inspect 3D depth">
+            <div class="ticket-3d-card" id="ticket3dCard">
+              <!-- Front Face -->
+              <div class="ticket-face ticket-front">
+                <div class="ticket-perforation-left" aria-hidden="true"></div>
+                <div class="ticket-layer-deep">
+                  <div class="ticket-front-head">
+                    <span class="mono-tag">THIRAI • TAMIL NADU</span>
+                    <span class="mono-tag" id="passPreviewCode">BMS-IN-LIVE</span>
+                  </div>
+
+                  <div class="ticket-front-title">
+                    <span class="ticket-sub" id="passPreviewVenue">Kalakshetra Auditorium, Chennai • 18:00 IST</span>
+                    <h2 id="passPreviewEvent">Carnatic &amp; Fusion Symphony</h2>
+                  </div>
+
+                  <div class="ticket-front-grid-4">
+                    <div>
+                      <span class="ticket-sub">ATTENDEE</span>
+                      <strong id="passPreviewName">Guest Attendee</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">SECTION / SEATS</span>
+                      <strong id="passPreviewSeats">Stalls • C4-C5</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">TICKETS</span>
+                      <strong id="passPreviewQty">2 Passes</strong>
+                    </div>
+                    <div>
+                      <span class="ticket-sub">TOTAL INR</span>
+                      <strong id="passPreviewTotal">Rs. 945.00</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="ticket-stub-strip">
+                  <span id="passPreviewClass">STANDARD STALLS</span>
+                  <span>DRAG TO TILT IN 3D</span>
+                </div>
+              </div>
+
+              <!-- Back Face -->
+              <div class="ticket-face ticket-back">
+                <div class="ticket-back-head">
+                  <span class="mono-tag">BOX OFFICE GATE CHECK</span>
+                  <span class="mono-tag" id="passBackShowtime">SHOWTIME 19:15 IST</span>
+                </div>
+                <div class="ticket-back-body">
+                  <div class="ticket-barcode" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="ticket-gate-box">
+                    <span class="ticket-sub-dark">ENTRY DOOR</span>
+                    <strong id="passBackGate">Gate 2 • Main Foyer</strong>
+                  </div>
+                </div>
+                <p class="ticket-back-note">
+                  Present this digital voucher at the theatre entrance counter 25 minutes before
+                  curtain rise. Seats lock upon confirmation redirect.
+                </p>
+                <div class="ticket-back-foot">
+                  <span>THIRAI • TAMIL NADU</span>
+                  <span>VALID FOR SPECIFIED SHOWTIME</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="stage-instruction">
+            Drag pointer over the 3D ticket stub to inspect layered typography and perforation depth.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-strip" aria-label="Tamil Nadu cinema highlights">
+      <div class="container dashboard-heading"><div><p class="section-kicker">YOUR NIGHT OUT, SORTED</p><h2>The good stuff, <em>all in one place.</em></h2></div><span class="dashboard-location">⌖ &nbsp;TAMIL NADU, INDIA</span></div>
+      <div class="container dashboard-grid">
+        <a class="dash-card dash-feature" href="#schedule"><span class="dash-index">01 / THE BIG SCREEN</span><div class="dash-art"><span class="film-reel">✳</span><span class="dash-spotlight"></span><span class="dash-silhouette"></span></div><div class="dash-card-copy"><span>TONIGHT'S FEATURE</span><strong>Find the feeling.</strong><i>Explore screenings <b>↗</b></i></div></a>
+        <a class="dash-card dash-stage" href="#schedule"><span class="dash-index">02 / LIVE ON STAGE</span><div class="stage-art"><span class="stage-lamp"></span><span class="stage-curtain"></span><span class="stage-floor"></span></div><div class="dash-card-copy"><span>ONE NIGHT ONLY</span><strong>Feel it live.</strong><i>Plays & performances <b>↗</b></i></div></a>
+        <a class="dash-card dash-seats" href="#stage-3d"><span class="dash-index">03 / YOUR PERFECT VIEW</span><div class="seat-art"><span class="seat-orbit orbit-a"></span><span class="seat-orbit orbit-b"></span><span class="seat-marker">YOU</span></div><div class="dash-card-copy"><span>MAKE IT YOURS</span><strong>Pick your view.</strong><i>Explore the 3D hall <b>↗</b></i></div></a>
+      </div>
+    </section>
+
+    <!-- BookMyShow-Style Local Indian Theatres and Showtime Matrix -->
+    <section id="schedule" class="schedule-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">THEATRE NIGHTS, THE TAMIL NADU WAY</p>
+            <h2>Find your next favourite show.</h2>
+          </div>
+          <div class="city-filter-bar" role="group" aria-label="Filter theatres by Indian city">
+            <button type="button" class="city-tab is-active" data-city="all">All Cities</button>
+            <button type="button" class="city-tab" data-city="Mumbai">Mumbai</button>
+            <button type="button" class="city-tab" data-city="Bengaluru">Bengaluru</button>
+            <button type="button" class="city-tab" data-city="Chennai">Chennai</button>
+            <button type="button" class="city-tab" data-city="Hyderabad">Hyderabad</button>
+            <button type="button" class="city-tab" data-city="New Delhi">New Delhi</button>
+          </div>
+        </div>
+
+        <div class="ledger-table-wrap">
+          <table class="ledger-table" id="theatreScheduleTable">
+            <thead>
+              <tr>
+                <th>Theatre Venue</th>
+                <th>Showcase Event</th>
+                <th>Language / Format</th>
+                <th>Base Rate</th>
+                <th>Available Showtimes (Click to Book)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-city="Mumbai" data-event="Tamasha & Classical Theatre Night">
+                <td>
+                  <strong>Prithvi Theatre</strong>
+                  <span class="table-sub">Juhu Church Rd, Mumbai</span>
+                </td>
+                <td>Tamasha &amp; Classical Theatre Night</td>
+                <td class="mono-cell">Hindi / Marathi • Live Stage</td>
+                <td class="mono-cell">Rs. 450</td>
+                <td>
+                  <div class="showtime-list">
+                    <button type="button" class="btn-showtime" data-event="Tamasha & Classical Theatre Night" data-theatre="Prithvi Theatre, Juhu, Mumbai" data-time="16:30 IST">16:30</button>
+                    <button type="button" class="btn-showtime" data-event="Tamasha & Classical Theatre Night" data-theatre="Prithvi Theatre, Juhu, Mumbai" data-time="19:15 IST">19:15</button>
+                    <button type="button" class="btn-showtime" data-event="Tamasha & Classical Theatre Night" data-theatre="Prithvi Theatre, Juhu, Mumbai" data-time="21:30 IST">21:30</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-city="Bengaluru" data-event="Kannada Stage Premiere: Shakuntala">
+                <td>
+                  <strong>Ranga Shankara</strong>
+                  <span class="table-sub">JP Nagar 2nd Phase, Bengaluru</span>
+                </td>
+                <td>Kannada Stage Premiere: Shakuntala</td>
+                <td class="mono-cell">Kannada • Drama</td>
+                <td class="mono-cell">Rs. 550</td>
+                <td>
+                  <div class="showtime-list">
+                    <button type="button" class="btn-showtime" data-event="Kannada Stage Premiere: Shakuntala" data-theatre="Ranga Shankara, JP Nagar, Bengaluru" data-time="17:00 IST">17:00</button>
+                    <button type="button" class="btn-showtime" data-event="Kannada Stage Premiere: Shakuntala" data-theatre="Ranga Shankara, JP Nagar, Bengaluru" data-time="19:30 IST">19:30</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-city="Chennai" data-event="Carnatic & Fusion Symphony">
+                <td>
+                  <strong>Kalakshetra Auditorium</strong>
+                  <span class="table-sub">Thiruvanmiyur, Chennai</span>
+                </td>
+                <td>Carnatic &amp; Fusion Symphony</td>
+                <td class="mono-cell">Instrumental / Tamil • Concert</td>
+                <td class="mono-cell">Rs. 650</td>
+                <td>
+                  <div class="showtime-list">
+                    <button type="button" class="btn-showtime" data-event="Carnatic & Fusion Symphony" data-theatre="Kalakshetra Auditorium, Thiruvanmiyur, Chennai" data-time="18:00 IST">18:00</button>
+                    <button type="button" class="btn-showtime" data-event="Carnatic & Fusion Symphony" data-theatre="Kalakshetra Auditorium, Thiruvanmiyur, Chennai" data-time="20:30 IST">20:30</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-city="Hyderabad" data-event="Deccan Stand-Up & Storytelling">
+                <td>
+                  <strong>Ravindra Bharathi</strong>
+                  <span class="table-sub">Saifabad, Lakdikapul, Hyderabad</span>
+                </td>
+                <td>Deccan Stand-Up &amp; Storytelling</td>
+                <td class="mono-cell">Hindi / Telugu / English • Comedy</td>
+                <td class="mono-cell">Rs. 350</td>
+                <td>
+                  <div class="showtime-list">
+                    <button type="button" class="btn-showtime" data-event="Deccan Stand-Up & Storytelling" data-theatre="Ravindra Bharathi, Saifabad, Hyderabad" data-time="18:30 IST">18:30</button>
+                    <button type="button" class="btn-showtime" data-event="Deccan Stand-Up & Storytelling" data-theatre="Ravindra Bharathi, Saifabad, Hyderabad" data-time="21:00 IST">21:00</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-city="New Delhi" data-event="Independent Cinema & Director Q&A">
+                <td>
+                  <strong>Siri Fort Auditorium</strong>
+                  <span class="table-sub">August Kranti Marg, New Delhi</span>
+                </td>
+                <td>Independent Cinema &amp; Director Q&amp;A</td>
+                <td class="mono-cell">Hindi / English • 4K Screening</td>
+                <td class="mono-cell">Rs. 400</td>
+                <td>
+                  <div class="showtime-list">
+                    <button type="button" class="btn-showtime" data-event="Independent Cinema & Director Q&A" data-theatre="Siri Fort Auditorium, Khel Gaon, New Delhi" data-time="16:00 IST">16:00</button>
+                    <button type="button" class="btn-showtime" data-event="Independent Cinema & Director Q&A" data-theatre="Siri Fort Auditorium, Khel Gaon, New Delhi" data-time="19:15 IST">19:15</button>
+                    <button type="button" class="btn-showtime" data-event="Independent Cinema & Director Q&A" data-theatre="Siri Fort Auditorium, Khel Gaon, New Delhi" data-time="21:45 IST">21:45</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Detail 3D Architectural Auditorium & Seat Model -->
+    <section id="stage-3d" class="stage-section">
+      <div class="container stage-layout">
+        <div class="stage-info">
+          <p class="section-kicker">ACCURATE 3D THEATRE ARCHITECTURE</p>
+          <h2>Interactive 3D Auditorium and Seat Sightline Model</h2>
+          <p>
+            Inspect the three-dimensional seating bowl, raked orchestra rows, cantilevered balcony,
+            pleated proscenium curtains, overhead lighting truss, and stage deck with real-time
+            directional shading. Highlighted terracotta seats update dynamically as you change
+            your seating section or number of tickets.
+          </p>
+
+          <div class="camera-preset-bar" role="group" aria-label="3D camera viewpoints">
+            <button type="button" class="btn-small is-active" data-cam="iso">Isometric Hall</button>
+            <button type="button" class="btn-small" data-cam="stage">Stage Front</button>
+            <button type="button" class="btn-small" data-cam="balcony">Balcony Sightline</button>
+            <button type="button" class="btn-small" data-cam="orchestra">Orchestra Close-Up</button>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="btn-secondary" id="toggleRotationBtn">Pause Auto-Orbit</button>
+            <button type="button" class="btn-secondary" id="zoomInBtn">Zoom In (+)</button>
+            <button type="button" class="btn-secondary" id="zoomOutBtn">Zoom Out (-)</button>
+          </div>
+
+          <div class="stage-readout">
+            <div>
+              <span class="metric-label">ACTIVE THEATRE</span>
+              <strong id="stageVenueLabel">Prithvi Theatre, Juhu, Mumbai</strong>
+            </div>
+            <div>
+              <span class="metric-label">RESERVED 3D SEATS</span>
+              <strong id="stageSeatsLabel">Stalls • Row C (Seats 4-5)</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="venue3dCanvas" width="760" height="470" aria-label="Detailed 3D shaded Indian theatre auditorium model"></canvas>
+          <div class="canvas-footer-bar">
+            <span class="canvas-caption">Drag to orbit 360 deg • Scroll to zoom • Shaded 3D polygons</span>
+            <span class="canvas-legend">
+              <i class="swatch-terracotta"></i> Your Seats
+              <i class="swatch-ivory"></i> Available
+              <i class="swatch-brass"></i> Stage / Balcony
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Form + Dynamic JS Cost Calculation -->
+    <section id="booking" class="booking-section">
+      <div class="container booking-grid">
+        <form id="booking-form" class="booking-form-box" novalidate>
+          <div class="form-head">
+            <p class="section-kicker">TICKET RESERVATION COUNTER</p>
+            <h2>Book Your Showcase Tickets</h2>
+            <p class="form-desc">
+              Enter your name, select an event type, confirm theatre and seat class, and set the
+              number of tickets. Total booking cost calculates automatically via JavaScript.
+            </p>
+          </div>
+
+          <!-- 1. Name (Required by Problem Statement) -->
+          <div class="field-block">
+            <label for="customerName">Attendee Full Name</label>
+            <input
+              type="text"
+              id="customerName"
+              name="customerName"
+              placeholder="e.g., Aarav Kulkarni"
+              required
+              autocomplete="name"
+            />
+            <span class="field-error" id="nameError"></span>
+          </div>
+
+          <!-- 2. Event Type (Required by Problem Statement) -->
+          <div class="field-block">
+            <label for="eventType">Event Type</label>
+            <select id="eventType" name="eventType" required>
+              <option value="" disabled>Choose a live event...</option>
+              <option value="Tamasha & Classical Theatre Night" data-price="450">
+                Tamasha &amp; Classical Theatre Night (Base Rs. 450)
+              </option>
+              <option value="Kannada Stage Premiere: Shakuntala" data-price="550">
+                Kannada Stage Premiere: Shakuntala (Base Rs. 550)
+              </option>
+              <option value="Carnatic & Fusion Symphony" data-price="650" selected>
+                Carnatic &amp; Fusion Symphony (Base Rs. 650)
+              </option>
+              <option value="Deccan Stand-Up & Storytelling" data-price="350">
+                Deccan Stand-Up &amp; Storytelling (Base Rs. 350)
+              </option>
+              <option value="Independent Cinema & Director Q&A" data-price="400">
+                Independent Cinema &amp; Director Q&amp;A (Base Rs. 400)
+              </option>
+            </select>
+            <span class="field-error" id="eventError"></span>
+          </div>
+
+          <!-- BookMyShow Local Indian Theatre & Showtime -->
+          <div class="field-row-2">
+            <div class="field-block">
+              <label for="theatreSelect">Local Indian Theatre</label>
+              <select id="theatreSelect" name="theatreSelect">
+                <option value="Prithvi Theatre, Juhu, Mumbai">Prithvi Theatre, Juhu, Mumbai</option>
+                <option value="Ranga Shankara, JP Nagar, Bengaluru">Ranga Shankara, JP Nagar, Bengaluru</option>
+                <option value="Kalakshetra Auditorium, Thiruvanmiyur, Chennai" selected>Kalakshetra Auditorium, Chennai</option>
+                <option value="Ravindra Bharathi, Saifabad, Hyderabad">Ravindra Bharathi, Hyderabad</option>
+                <option value="Siri Fort Auditorium, Khel Gaon, New Delhi">Siri Fort Auditorium, New Delhi</option>
+                <option value="NCPA Tata Theatre, Nariman Point, Mumbai">NCPA Tata Theatre, Mumbai</option>
+              </select>
+            </div>
+
+            <div class="field-block">
+              <label for="showtimeSelect">Showtime (IST)</label>
+              <select id="showtimeSelect" name="showtimeSelect">
+                <option value="16:30 IST">16:30 IST (Matinee)</option>
+                <option value="18:00 IST" selected>18:00 IST (Evening)</option>
+                <option value="19:15 IST">19:15 IST (Evening)</option>
+                <option value="21:30 IST">21:30 IST (Late Show)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Seating Section (4 Classes, Updates 3D Hall Highlight) -->
+          <div class="field-block">
+            <label for="seatSection">Auditorium Seat Section</label>
+            <select id="seatSection" name="seatSection">
+              <option value="Standard Stalls" data-surcharge="0" selected>Standard Stalls (+Rs. 0 / ticket)</option>
+              <option value="Front Orchestra" data-surcharge="250">Front Orchestra (+Rs. 250 / ticket)</option>
+              <option value="Dress Circle" data-surcharge="150">Dress Circle (+Rs. 150 / ticket)</option>
+              <option value="Balcony Royal Box" data-surcharge="350">Balcony Royal Box (+Rs. 350 / ticket)</option>
+            </select>
+          </div>
+
+          <!-- 3. Number of Tickets (Required by Problem Statement) -->
+          <div class="field-block">
+            <label for="ticketCount">Number of Tickets</label>
+            <div class="qty-control">
+              <button type="button" id="decreaseQty" class="qty-step" aria-label="Decrease ticket quantity">-</button>
+              <input
+                type="number"
+                id="ticketCount"
+                name="ticketCount"
+                min="1"
+                max="12"
+                value="2"
+                required
+              />
+              <button type="button" id="increaseQty" class="qty-step" aria-label="Increase ticket quantity">+</button>
+            </div>
+            <span class="field-hint">Select 1 to 12 seats per booking. Highlighted seats update live in the 3D auditorium above.</span>
+            <span class="field-error" id="ticketError"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-submit">
+            Confirm Booking and Generate Pass
+          </button>
+        </form>
+
+        <!-- Dynamic Cost Breakdown Ledger -->
+        <aside class="cost-ledger" aria-live="polite">
+          <div class="ledger-head">
+            <p class="section-kicker">DYNAMIC JAVASCRIPT SUMMARY</p>
+            <h3>Booking Cost Breakdown</h3>
+          </div>
+
+          <dl class="ledger-rows">
+            <div class="ledger-item">
+              <dt>Attendee Name</dt>
+              <dd id="summaryName">Guest Attendee</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Event Type</dt>
+              <dd id="summaryEvent">Tamasha &amp; Classical Theatre Night</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Theatre Venue</dt>
+              <dd id="summaryTheatre">Prithvi Theatre, Juhu, Mumbai</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Showtime and Section</dt>
+              <dd id="summarySection">19:15 IST • Standard Stalls</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Assigned Seats (3D Map)</dt>
+              <dd id="summarySeats" class="mono-cell">Row C • Seats 4-5</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Unit Ticket Price</dt>
+              <dd id="summaryUnitPrice" class="mono-cell">Rs. 450.00</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Number of Tickets</dt>
+              <dd id="summaryQty" class="mono-cell">2</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Tickets Subtotal</dt>
+              <dd id="summarySubtotal" class="mono-cell">Rs. 900.00</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Convenience Fee (5%)</dt>
+              <dd id="summaryFee" class="mono-cell">Rs. 45.00</dd>
+            </div>
+          </dl>
+
+          <div class="ledger-total">
+            <div>
+              <span class="total-caption">TOTAL BOOKING COST (INR)</span>
+              <span class="total-sub">Recalculated live via JavaScript</span>
+            </div>
+            <strong id="summaryTotal" class="total-figure">Rs. 945.00</strong>
+          </div>
+
+          <ol class="booking-notes">
+            <li>01. Selecting any Indian theatre showtime above pre-loads this counter.</li>
+            <li>02. Submitting validates your details and redirects to your confirmation pass.</li>
+            <li>03. Review Box Office Terms of Service and Privacy Policy below.</li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong>BookMyShowcase</strong>
+        <p>Indian Theatre and Live Event Ticket Booking built with HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="footer-nav">
+        <a href="#schedule">Theatres</a>
+        <a href="#stage-3d">3D Auditorium</a>
+        <a href="#booking">Ticket Counter</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <span>Copyright 2026 BookMyShowcase India. All rights reserved.</span>
+      <span><a href="terms.html">Terms of Service</a> / <a href="privacy.html">Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const intro = document.getElementById("cinemaIntro");
+      if (!intro) return;
+      const finish = () => { intro.classList.add("intro-finished"); window.setTimeout(() => intro.remove(), 1100); };
+      document.getElementById("skipIntro").addEventListener("click", finish);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
+      else window.setTimeout(finish, 3200);
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
